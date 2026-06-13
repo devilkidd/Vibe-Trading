@@ -90,3 +90,7 @@ AGENTS.md
 # Alpha Zoo wiki artifacts (generated, not source)
 wiki/alpha-library/manifest.json
 wiki/alpha-library/content/
+
+# Local dev-server transient logs (vibe-trading serve)
+.serve.out.log
+.serve.err.log

@@ -407,7 +407,7 @@ vibe-trading run -p "Backtest a BTC-USDT 20/50 moving-average strategy for 2024 
 ```bash
 vibe-trading init              # interactive .env setup
 vibe-trading                   # launch CLI
-vibe-trading serve --port 8899 # launch web UI
+vibe-trading serve --port 2025 # launch web UI
 vibe-trading-mcp               # start MCP server (stdio)
 ```
 
@@ -441,9 +441,9 @@ cp agent/.env.example agent/.env
 docker compose up --build
 ```
 
-`http://localhost:8899`를 여세요. Backend + frontend가 하나의 container에 들어 있습니다.
+`http://localhost:2025`를 여세요. Backend + frontend가 하나의 container에 들어 있습니다.
 
-Docker는 기본적으로 backend를 `127.0.0.1:8899`에 게시하고 앱을 non-root container user로 실행합니다. API를 자신의 머신 밖으로 의도적으로 노출하는 경우 강력한 `API_AUTH_KEY`를 설정하고 client에서 `Authorization: Bearer <key>`를 보내세요.
+Docker는 기본적으로 backend를 `127.0.0.1:2025`에 게시하고 앱을 non-root container user로 실행합니다. API를 자신의 머신 밖으로 의도적으로 노출하는 경우 강력한 `API_AUTH_KEY`를 설정하고 client에서 `Authorization: Bearer <key>`를 보내세요.
 
 ### 경로 B: Local install
 
@@ -466,23 +466,23 @@ vibe-trading                       # Launch interactive TUI
 
 ```bash
 # Terminal 1: API server
-vibe-trading serve --port 8899
+vibe-trading serve --port 2025
 
 # Terminal 2: Frontend dev server
 cd frontend && npm install && npm run dev
 ```
 
-`http://localhost:5899`를 여세요. Frontend는 API 호출을 `localhost:8899`로 proxy합니다.
+`http://localhost:5899`를 여세요. Frontend는 API 호출을 `localhost:2025`로 proxy합니다.
 
 **Production mode(single server):**
 
 ```bash
 cd frontend && npm run build && cd ..
-vibe-trading serve --port 8899     # FastAPI serves dist/ as static files
+vibe-trading serve --port 2025     # FastAPI serves dist/ as static files
 ```
 
 > [!NOTE]
-> `vibe-trading serve` 는 `0.0.0.0` 에 바인딩되지만 기본적으로 루프백만 신뢰합니다. **같은 컴퓨터**에서 UI를 열면(`http://localhost:8899`) 설정 없이 작동합니다. **다른 컴퓨터, VM 호스트, LAN의 휴대폰**에서 접속하면 민감한 엔드포인트가 `403` 을 반환하고 채팅에 “Remote API access requires an API key” 가 표시됩니다. `agent/.env` 에 강력한 `API_AUTH_KEY` 를 설정하고 재시작한 뒤 **Settings** 에서 같은 키를 입력하세요. (Docker Desktop 호스트 게이트웨이의 경우: 기본 `127.0.0.1` 포트 바인딩을 유지한 채 `VIBE_TRADING_TRUST_DOCKER_LOOPBACK=1` 설정.)
+> `vibe-trading serve` 는 `0.0.0.0` 에 바인딩되지만 기본적으로 루프백만 신뢰합니다. **같은 컴퓨터**에서 UI를 열면(`http://localhost:2025`) 설정 없이 작동합니다. **다른 컴퓨터, VM 호스트, LAN의 휴대폰**에서 접속하면 민감한 엔드포인트가 `403` 을 반환하고 채팅에 “Remote API access requires an API key” 가 표시됩니다. `agent/.env` 에 강력한 `API_AUTH_KEY` 를 설정하고 재시작한 뒤 **Settings** 에서 같은 키를 입력하세요. (Docker Desktop 호스트 게이트웨이의 경우: 기본 `127.0.0.1` 포트 바인딩을 유지한 채 `VIBE_TRADING_TRUST_DOCKER_LOOPBACK=1` 설정.)
 
 </details>
 
@@ -695,7 +695,7 @@ vibe-trading run -p "Summarize the key risks and beats/misses from this earnings
 ## 🌐 API 서버
 
 ```bash
-vibe-trading serve --port 8899
+vibe-trading serve --port 2025
 ```
 
 | Method | Endpoint | Description |
@@ -719,7 +719,7 @@ vibe-trading serve --port 8899
 | `GET` | `/settings/data-sources` | local data source settings 읽기 |
 | `PUT` | `/settings/data-sources` | local data source settings 업데이트 |
 
-Interactive docs: `http://localhost:8899/docs`
+Interactive docs: `http://localhost:2025/docs`
 
 ### 보안 기본값
 

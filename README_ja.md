@@ -407,7 +407,7 @@ vibe-trading run -p "Backtest a BTC-USDT 20/50 moving-average strategy for 2024 
 ```bash
 vibe-trading init              # interactive .env setup
 vibe-trading                   # launch CLI
-vibe-trading serve --port 8899 # launch web UI
+vibe-trading serve --port 2025 # launch web UI
 vibe-trading-mcp               # start MCP server (stdio)
 ```
 
@@ -441,9 +441,9 @@ cp agent/.env.example agent/.env
 docker compose up --build
 ```
 
-`http://localhost:8899` を開きます。Backend + frontend が 1 つの container で動作します。
+`http://localhost:2025` を開きます。Backend + frontend が 1 つの container で動作します。
 
-Docker は既定で backend を `127.0.0.1:8899` に公開し、app を non-root container user として実行します。意図して API を自分の machine 外へ公開する場合は、強い `API_AUTH_KEY` を設定し、client から `Authorization: Bearer <key>` を送ってください。
+Docker は既定で backend を `127.0.0.1:2025` に公開し、app を non-root container user として実行します。意図して API を自分の machine 外へ公開する場合は、強い `API_AUTH_KEY` を設定し、client から `Authorization: Bearer <key>` を送ってください。
 
 ### Path B: Local install
 
@@ -466,23 +466,23 @@ vibe-trading                       # Launch interactive TUI
 
 ```bash
 # Terminal 1: API server
-vibe-trading serve --port 8899
+vibe-trading serve --port 2025
 
 # Terminal 2: Frontend dev server
 cd frontend && npm install && npm run dev
 ```
 
-`http://localhost:5899` を開きます。frontend は API calls を `localhost:8899` へ proxy します。
+`http://localhost:5899` を開きます。frontend は API calls を `localhost:2025` へ proxy します。
 
 **Production mode（single server）:**
 
 ```bash
 cd frontend && npm run build && cd ..
-vibe-trading serve --port 8899     # FastAPI serves dist/ as static files
+vibe-trading serve --port 2025     # FastAPI serves dist/ as static files
 ```
 
 > [!NOTE]
-> `vibe-trading serve` は `0.0.0.0` にバインドしますが、デフォルトではループバックのみを信頼します。**同じマシン**で UI を開く場合（`http://localhost:8899`）は設定不要で動作します。**別のマシン・VM ホスト・LAN 上のスマートフォン**からアクセスすると、機微なエンドポイントは `403` を返し、チャットに “Remote API access requires an API key” と表示されます。`agent/.env` に強力な `API_AUTH_KEY` を設定して再起動し、**Settings** で同じキーを入力してください。（Docker Desktop のホストゲートウェイの場合: デフォルトの `127.0.0.1` ポートバインドのまま `VIBE_TRADING_TRUST_DOCKER_LOOPBACK=1` を設定。）
+> `vibe-trading serve` は `0.0.0.0` にバインドしますが、デフォルトではループバックのみを信頼します。**同じマシン**で UI を開く場合（`http://localhost:2025`）は設定不要で動作します。**別のマシン・VM ホスト・LAN 上のスマートフォン**からアクセスすると、機微なエンドポイントは `403` を返し、チャットに “Remote API access requires an API key” と表示されます。`agent/.env` に強力な `API_AUTH_KEY` を設定して再起動し、**Settings** で同じキーを入力してください。（Docker Desktop のホストゲートウェイの場合: デフォルトの `127.0.0.1` ポートバインドのまま `VIBE_TRADING_TRUST_DOCKER_LOOPBACK=1` を設定。）
 
 </details>
 
@@ -692,7 +692,7 @@ vibe-trading run -p "Summarize the key risks and beats/misses from this earnings
 ## 🌐 API サーバー
 
 ```bash
-vibe-trading serve --port 8899
+vibe-trading serve --port 2025
 ```
 
 | Method | Endpoint | Description |
@@ -716,7 +716,7 @@ vibe-trading serve --port 8899
 | `GET` | `/settings/data-sources` | local data source settings を読み取り |
 | `PUT` | `/settings/data-sources` | local data source settings を更新 |
 
-Interactive docs: `http://localhost:8899/docs`
+Interactive docs: `http://localhost:2025/docs`
 
 ### Security defaults
 

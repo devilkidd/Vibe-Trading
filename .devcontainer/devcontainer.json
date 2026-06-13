@@ -7,11 +7,11 @@
     }
   },
   "forwardPorts": [
-    8899,
+    2025,
     5899
   ],
   "portsAttributes": {
-    "8899": {
+    "2025": {
       "label": "Vibe-Trading API",
       "onAutoForward": "notify",
       "visibility": "private"

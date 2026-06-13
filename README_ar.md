@@ -407,7 +407,7 @@ vibe-trading run -p "Backtest a BTC-USDT 20/50 moving-average strategy for 2024 
 ```bash
 vibe-trading init              # interactive .env setup
 vibe-trading                   # launch CLI
-vibe-trading serve --port 8899 # launch web UI
+vibe-trading serve --port 2025 # launch web UI
 vibe-trading-mcp               # start MCP server (stdio)
 ```
 
@@ -441,9 +441,9 @@ cp agent/.env.example agent/.env
 docker compose up --build
 ```
 
-افتح `http://localhost:8899`. الخلفية والواجهة الأمامية داخل حاوية واحدة.
+افتح `http://localhost:2025`. الخلفية والواجهة الأمامية داخل حاوية واحدة.
 
-ينشر Docker الخلفية على `127.0.0.1:8899` افتراضياً ويشغل التطبيق كمستخدم حاوية غير root. إذا كنت تقصد تعريض API خارج جهازك، فاضبط `API_AUTH_KEY` قوياً وأرسل `Authorization: Bearer <key>` من العملاء.
+ينشر Docker الخلفية على `127.0.0.1:2025` افتراضياً ويشغل التطبيق كمستخدم حاوية غير root. إذا كنت تقصد تعريض API خارج جهازك، فاضبط `API_AUTH_KEY` قوياً وأرسل `Authorization: Bearer <key>` من العملاء.
 
 ### المسار B: التثبيت المحلي
 
@@ -466,23 +466,23 @@ vibe-trading                       # Launch interactive TUI
 
 ```bash
 # Terminal 1: API server
-vibe-trading serve --port 8899
+vibe-trading serve --port 2025
 
 # Terminal 2: Frontend dev server
 cd frontend && npm install && npm run dev
 ```
 
-افتح `http://localhost:5899`. تمرر الواجهة الأمامية استدعاءات API إلى `localhost:8899`.
+افتح `http://localhost:5899`. تمرر الواجهة الأمامية استدعاءات API إلى `localhost:2025`.
 
 **وضع الإنتاج (خادم واحد):**
 
 ```bash
 cd frontend && npm run build && cd ..
-vibe-trading serve --port 8899     # FastAPI serves dist/ as static files
+vibe-trading serve --port 2025     # FastAPI serves dist/ as static files
 ```
 
 > [!NOTE]
-> يرتبط `vibe-trading serve` بالعنوان `0.0.0.0` لكنه يثق فقط بطلبات loopback افتراضيًا: فتح الواجهة على **نفس الجهاز** (`http://localhost:8899`) يعمل دون أي إعداد. إذا تصفّحت من **جهاز آخر أو مضيف جهاز افتراضي أو هاتف على شبكتك المحلية**، فستُعيد النقاط الحساسة الرمز `403` وتظهر في المحادثة رسالة “Remote API access requires an API key” — عيّن مفتاح `API_AUTH_KEY` قويًا في `agent/.env`، ثم أعد التشغيل وأدخل المفتاح نفسه مرة واحدة في **Settings**. (بوابة مضيف Docker Desktop: عيّن `VIBE_TRADING_TRUST_DOCKER_LOOPBACK=1` مع الإبقاء على ربط المنفذ الافتراضي `127.0.0.1`.)
+> يرتبط `vibe-trading serve` بالعنوان `0.0.0.0` لكنه يثق فقط بطلبات loopback افتراضيًا: فتح الواجهة على **نفس الجهاز** (`http://localhost:2025`) يعمل دون أي إعداد. إذا تصفّحت من **جهاز آخر أو مضيف جهاز افتراضي أو هاتف على شبكتك المحلية**، فستُعيد النقاط الحساسة الرمز `403` وتظهر في المحادثة رسالة “Remote API access requires an API key” — عيّن مفتاح `API_AUTH_KEY` قويًا في `agent/.env`، ثم أعد التشغيل وأدخل المفتاح نفسه مرة واحدة في **Settings**. (بوابة مضيف Docker Desktop: عيّن `VIBE_TRADING_TRUST_DOCKER_LOOPBACK=1` مع الإبقاء على ربط المنفذ الافتراضي `127.0.0.1`.)
 
 </details>
 
@@ -695,7 +695,7 @@ vibe-trading run -p "Summarize the key risks and beats/misses from this earnings
 ## 🌐 خادم API
 
 ```bash
-vibe-trading serve --port 8899
+vibe-trading serve --port 2025
 ```
 
 | الطريقة | نقطة النهاية | الوصف |
@@ -719,7 +719,7 @@ vibe-trading serve --port 8899
 | `GET` | `/settings/data-sources` | قراءة إعدادات مصادر البيانات المحلية |
 | `PUT` | `/settings/data-sources` | تحديث إعدادات مصادر البيانات المحلية |
 
-توثيق تفاعلي: `http://localhost:8899/docs`
+توثيق تفاعلي: `http://localhost:2025/docs`
 
 ### الإعدادات الأمنية الافتراضية
 

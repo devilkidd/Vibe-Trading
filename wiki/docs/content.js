@@ -76,7 +76,7 @@ vibe-trading</code></pre>
             id: "web-ui",
             title: "Open the web UI",
             body: `
-              <pre><code>vibe-trading serve --port 8899</code></pre>
+              <pre><code>vibe-trading serve --port 2025</code></pre>
               <p>The local web UI is useful when you want uploaded files, streaming swarm progress, Settings, and generated artifacts in one place.</p>
             `
           }
@@ -318,7 +318,7 @@ vibe-trading init
 vibe-trading run -p "your research prompt"
 vibe-trading --upload report.pdf
 vibe-trading memory list
-vibe-trading serve --port 8899
+vibe-trading serve --port 2025
 vibe-trading-mcp</code></pre>
             `
           },

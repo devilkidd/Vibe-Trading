@@ -404,7 +404,7 @@ vibe-trading run -p "Backtest a BTC-USDT 20/50 moving-average strategy for 2024 
 ```bash
 vibe-trading init              # interactive .env setup
 vibe-trading                   # launch CLI
-vibe-trading serve --port 8899 # launch web UI
+vibe-trading serve --port 2025 # launch web UI
 vibe-trading-mcp               # start MCP server (stdio)
 ```
 
@@ -438,9 +438,9 @@ cp agent/.env.example agent/.env
 docker compose up --build
 ```
 
-打开 `http://localhost:8899`。后端 + 前端在同一个容器中运行。
+打开 `http://localhost:2025`。后端 + 前端在同一个容器中运行。
 
-Docker 默认将后端发布在 `127.0.0.1:8899`，并以非 root 容器用户运行应用。如果你有意将 API 暴露到本机之外，请设置强 `API_AUTH_KEY`，并让客户端发送 `Authorization: Bearer <key>`。
+Docker 默认将后端发布在 `127.0.0.1:2025`，并以非 root 容器用户运行应用。如果你有意将 API 暴露到本机之外，请设置强 `API_AUTH_KEY`，并让客户端发送 `Authorization: Bearer <key>`。
 
 ### Path B: Local install
 
@@ -463,23 +463,23 @@ vibe-trading                       # Launch interactive TUI
 
 ```bash
 # Terminal 1: API server
-vibe-trading serve --port 8899
+vibe-trading serve --port 2025
 
 # Terminal 2: Frontend dev server
 cd frontend && npm install && npm run dev
 ```
 
-打开 `http://localhost:5899`。前端会将 API 调用代理到 `localhost:8899`。
+打开 `http://localhost:5899`。前端会将 API 调用代理到 `localhost:2025`。
 
 **生产模式（单 server）：**
 
 ```bash
 cd frontend && npm run build && cd ..
-vibe-trading serve --port 8899     # FastAPI serves dist/ as static files
+vibe-trading serve --port 2025     # FastAPI serves dist/ as static files
 ```
 
 > [!NOTE]
-> `vibe-trading serve` 绑定 `0.0.0.0`，但默认只信任 loopback：在**同一台机器**上打开 UI（`http://localhost:8899`）零配置即可用。若你从**另一台机器、虚拟机宿主机或局域网内的手机**访问，敏感接口会返回 `403`，聊天会提示 “Remote API access requires an API key”——请在 `agent/.env` 里设置一个强 `API_AUTH_KEY`，重启，并在 **Settings** 中输入同一个 key。（Docker Desktop 宿主网关场景：设 `VIBE_TRADING_TRUST_DOCKER_LOOPBACK=1` 并保持默认的 `127.0.0.1` 端口绑定。）
+> `vibe-trading serve` 绑定 `0.0.0.0`，但默认只信任 loopback：在**同一台机器**上打开 UI（`http://localhost:2025`）零配置即可用。若你从**另一台机器、虚拟机宿主机或局域网内的手机**访问，敏感接口会返回 `403`，聊天会提示 “Remote API access requires an API key”——请在 `agent/.env` 里设置一个强 `API_AUTH_KEY`，重启，并在 **Settings** 中输入同一个 key。（Docker Desktop 宿主网关场景：设 `VIBE_TRADING_TRUST_DOCKER_LOOPBACK=1` 并保持默认的 `127.0.0.1` 端口绑定。）
 
 </details>
 
@@ -689,7 +689,7 @@ vibe-trading run -p "Summarize the key risks and beats/misses from this earnings
 ## 🌐 API Server
 
 ```bash
-vibe-trading serve --port 8899
+vibe-trading serve --port 2025
 ```
 
 | Method | Endpoint | 说明 |
@@ -713,7 +713,7 @@ vibe-trading serve --port 8899
 | `GET` | `/settings/data-sources` | 读取本地数据源 settings |
 | `PUT` | `/settings/data-sources` | 更新本地数据源 settings |
 
-交互式文档：`http://localhost:8899/docs`
+交互式文档：`http://localhost:2025/docs`
 
 ### Security defaults
 

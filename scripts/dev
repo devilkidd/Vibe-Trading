@@ -7,7 +7,7 @@ LOG_DIR="$STATE_DIR/logs"
 PID_DIR="$STATE_DIR/pids"
 
 BACKEND_HOST="${VIBE_BACKEND_HOST:-127.0.0.1}"
-BACKEND_PORT="${VIBE_BACKEND_PORT:-8899}"
+BACKEND_PORT="${VIBE_BACKEND_PORT:-2025}"
 FRONTEND_HOST="${VIBE_FRONTEND_HOST:-127.0.0.1}"
 FRONTEND_PORT="${VIBE_FRONTEND_PORT:-5899}"
 if [[ -n "${PYTHON:-}" ]]; then
@@ -36,7 +36,7 @@ Commands:
   urls               Print local dev URLs
 
 Environment:
-  VIBE_BACKEND_PORT   Backend port (default: 8899)
+  VIBE_BACKEND_PORT   Backend port (default: 2025)
   VIBE_FRONTEND_PORT  Frontend port (default: 5899)
   PYTHON              Python binary (default: local .venv, then python3)
 USAGE

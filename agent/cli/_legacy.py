@@ -4,7 +4,7 @@
 Usage:
     vibe-trading                           Interactive mode (default)
     vibe-trading -p "Backtest AAPL MACD"   Single run
-    vibe-trading serve --port 8899         Start API server
+    vibe-trading serve --port 2025         Start API server
     vibe-trading chat                      Interactive mode
     vibe-trading list                      List runs
     vibe-trading show <run_id>             Show run details

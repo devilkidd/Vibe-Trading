@@ -49,11 +49,11 @@ RUN useradd --create-home --shell /usr/sbin/nologin vibe \
 USER vibe
 
 # Default port
-EXPOSE 8899
+EXPOSE 2025
 
 # Health check
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-    CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8899/health')" || exit 1
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:2025/health')" || exit 1
 
 # Run API server (serves frontend/dist as static files)
-CMD ["vibe-trading", "serve", "--host", "0.0.0.0", "--port", "8899"]
+CMD ["vibe-trading", "serve", "--host", "0.0.0.0", "--port", "2025"]
